@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#77c8ee">
+  <title>Sena Takele — Full-Stack Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --sky: #77c8ee;
+      --sky-deep: #2587b5;
+      --cloud: #f6fbff;
+      --paper: #fff;
+      --ink: #12354a;
+      --muted: #4e6b7d;
+      --line: rgba(18, 53, 74, .12);
+      --scarlet: #d72c43;
+      --shadow: 0 24px 70px rgba(23, 88, 119, .17);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: var(--sky);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; z-index: -1; border-radius: 50%;
+      background: rgba(255,255,255,.17); pointer-events: none;
+    }
+    body::before { width: 380px; height: 380px; top: -170px; left: -100px; }
+    body::after { width: 520px; height: 520px; right: -220px; bottom: -300px; }
+    .card {
+      width: min(100%, 950px);
+      min-height: 500px;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 30px;
+      background: var(--cloud);
+      box-shadow: var(--shadow);
+    }
+    .visual {
+      position: relative;
+      min-height: 500px;
+      display: grid;
+      place-items: center;
+      padding: 42px;
+      background: linear-gradient(145deg, #9bdcf6, #58b7e2);
+      overflow: hidden;
+    }
+    .visual::before, .visual::after {
+      content: ""; position: absolute; border: 1px solid rgba(255,255,255,.42); border-radius: 50%;
+    }
+    .visual::before { width: 340px; height: 340px; }
+    .visual::after { width: 410px; height: 410px; }
+    .photo-frame {
+      width: min(100%, 310px); aspect-ratio: 4 / 5;
+      position: relative; z-index: 1; overflow: hidden;
+      border: 8px solid rgba(255,255,255,.75); border-radius: 180px 180px 28px 28px;
+      background: #d8f1fc; box-shadow: 0 20px 45px rgba(16, 73, 101, .2);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 34%; display: block; }
+    .photo-caption {
+      position: absolute; z-index: 2; bottom: 57px; left: 50%; transform: translateX(-50%);
+      padding: 10px 15px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px;
+      color: var(--ink); background: rgba(255,255,255,.88); white-space: nowrap;
+      font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .content { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 66px 54px 42px; }
+    .toggle {
+      position: absolute; top: 26px; right: 28px;
+      display: inline-flex; align-items: center; gap: 9px;
+      border: 0; border-radius: 999px; padding: 10px 14px;
+      color: #fff; background: var(--scarlet); cursor: pointer;
+      font: inherit; font-size: .76rem; font-weight: 750;
+      box-shadow: 0 5px 14px rgba(215,44,67,.2); transition: transform .18s ease, filter .18s ease;
+    }
+    .toggle:hover, .copy-button:hover { transform: translateY(-2px); filter: brightness(.96); }
+    .toggle:focus-visible, .copy-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .eyebrow { margin: 0 0 13px; color: var(--sky-deep); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.15rem); line-height: .98; letter-spacing: -.055em; }
+    .role { margin: 12px 0 0; color: var(--muted); font-size: 1.08rem; font-weight: 600; min-height: 1.35em; }
+    .role-text { display: inline-block; }
+    .cursor { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: var(--scarlet); animation: blink .8s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .rule { width: 42px; height: 4px; margin: 22px 0 18px; border-radius: 4px; background: var(--scarlet); }
+    .section-label { margin: 0 0 13px; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .skills li { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: .85rem; font-weight: 650; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+    .email { color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+    .copy-button, .qr-button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 10px; color: #fff; background: var(--scarlet); cursor: pointer; font: inherit; font-size: .8rem; font-weight: 750; transition: transform .18s ease, filter .18s ease; }
+    .copy-button:active, .toggle:active { transform: translateY(0); }
+    .availability { display: flex; align-items: center; gap: 8px; margin: 20px 0 0; color: var(--muted); font-size: .79rem; font-weight: 650; }
+    .status-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #858d96; }
+    .availability.online .status-dot { background: #22a66a; box-shadow: 0 0 0 3px rgba(34,166,106,.14); }
+    .local-time { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .extras { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; }
+    .qr-panel { display: none; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .qr-panel.open { display: flex; }
+    #qrCanvas { width: 88px; height: 88px; image-rendering: pixelated; background: #fff; }
+    .qr-copy { color: var(--muted); font-size: .73rem; }
+    .qr-copy strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: .8rem; }
+    body.dark {
+      color-scheme: dark;
+      --sky: #102a43; --sky-deep: #88d6fa; --cloud: #173650; --paper: #20445f;
+      --ink: #f2f9ff; --muted: #bfd2df; --line: rgba(223,241,252,.18); --shadow: 0 24px 70px rgba(0,0,0,.3);
+      background: var(--sky);
+    }
+    body.dark .visual { background: linear-gradient(145deg, #245a78, #173c5b); }
+    body.dark .photo-caption { color: #15334a; }
+    body.dark .toggle, body.dark .copy-button { color: #fff; }
+    @media (max-width: 700px) {
+      body { padding: 18px; }
+      .card { grid-template-columns: 1fr; width: min(100%, 520px); min-height: 0; border-radius: 24px; }
+      .visual { min-height: 265px; padding: 24px 20px 33px; }
+      .photo-frame { width: min(47vw, 178px); }
+      .visual::before { width: 265px; height: 265px; }
+      .visual::after { width: 325px; height: 325px; }
+      .photo-caption { bottom: 12px; padding: 7px 11px; font-size: .65rem; }
+      .content { padding: 54px 24px 22px; }
+      .toggle { top: 13px; right: 15px; padding: 8px 11px; }
+      .eyebrow { margin-bottom: 8px; font-size: .67rem; }
+      h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
+      .role { margin-top: 8px; font-size: .94rem; }
+      .rule { margin: 16px 0 12px; }
+      .section-label { margin-bottom: 9px; }
+      .skills { gap: 7px; }
+      .skills li { padding: 7px 10px; font-size: .77rem; }
+      .contact { margin-top: 17px; gap: 8px; }
+      .email { font-size: .78rem; }
+      .copy-button, .qr-button { min-height: 34px; padding: 0 11px; font-size: .74rem; }
+      .availability { margin-top: 13px; font-size: .72rem; }
+      .extras { margin-top: 10px; }
+      #qrCanvas { width: 72px; height: 72px; }
+    }
+    @media (max-width: 360px) { body { padding: 10px; } .content { padding-right: 21px; padding-left: 21px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-label="Personal profile">
+    <section class="visual" aria-label="Profile photo">
+      <div class="photo-frame"><img src="profile.jpg" alt="Portrait of Sena Takele"></div>
+      <span class="photo-caption">Building for the web</span>
+    </section>
+    <section class="content">
+      <button class="toggle" id="themeToggle" type="button" aria-label="Switch to dark mode"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeText">Dark mode</span></button>
+      <p class="eyebrow">Hello, I’m</p>
+      <h1>Sena<br>Takele</h1>
+      <p class="role" aria-label="Full-Stack Developer"><span class="role-text" id="roleText">Full-Stack Developer</span><span class="cursor" id="roleCursor" aria-hidden="true"></span></p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="section-label">Tools I work with</p>
+      <ul class="skills" aria-label="Skills"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+      <div class="contact">
+        <span class="email">sentak16@outlook.com</span>
+        <button class="copy-button" id="copyEmail" type="button">Copy email</button>
+      </div>
+      <div class="availability" id="availability"><span class="status-dot" aria-hidden="true"></span><span id="availabilityText">Checking availability…</span><time class="local-time" id="localTime"></time></div>
+      <div class="extras"><button class="qr-button" id="qrToggle" type="button" aria-expanded="false">Show QR</button><div class="qr-panel" id="qrPanel"><canvas id="qrCanvas" width="232" height="232" aria-label="QR code linking to sentack.dev"></canvas><span class="qr-copy"><strong>Visit my site</strong>sentack.dev</span></div></div>
+    </section>
+  </main>
+  <script>
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('sena-profile-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function setTheme(theme) {
+      const isDark = theme === 'dark';
+      body.classList.toggle('dark', isDark);
+      themeText.textContent = isDark ? 'Light mode' : 'Dark mode';
+      themeIcon.textContent = isDark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#102a43' : '#77c8ee';
+    }
+    setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+    themeToggle.addEventListener('click', () => {
+      const next = body.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem('sena-profile-theme', next);
+      setTheme(next);
+    });
+
+    const copyButton = document.getElementById('copyEmail');
+    let statusTimer;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('sentak16@outlook.com');
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = 'sentak16@outlook.com'; field.style.position = 'fixed'; field.style.opacity = '0';
+        document.body.append(field); field.select(); document.execCommand('copy'); field.remove();
+      }
+      copyButton.textContent = 'Copied!';
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { copyButton.textContent = 'Copy email'; }, 2000);
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const roleText = document.getElementById('roleText');
+    const roleCursor = document.getElementById('roleCursor');
+    if (reducedMotion) {
+      roleText.textContent = 'Full-Stack Developer'; roleCursor.hidden = true;
+    } else {
+      const roles = ['Full-Stack Developer', 'Backend Engineer', 'Three.js Builder'];
+      let roleIndex = 0, characterIndex = roles[0].length, deleting = true;
+      const typeNext = () => {
+        const current = roles[roleIndex];
+        if (deleting) {
+          characterIndex--;
+          roleText.textContent = current.slice(0, characterIndex);
+          if (characterIndex <= 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeNext, 330); return; }
+          setTimeout(typeNext, 42);
+        } else {
+          const next = roles[roleIndex]; characterIndex++;
+          roleText.textContent = next.slice(0, characterIndex);
+          if (characterIndex >= next.length) { deleting = true; setTimeout(typeNext, 1550); return; }
+          setTimeout(typeNext, 78);
+        }
+      };
+      setTimeout(typeNext, 1700);
+    }
+
+    const timeFormatter = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Addis_Ababa', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+    const availability = document.getElementById('availability');
+    function updateLocalTime() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Addis_Ababa', hour: 'numeric', hour12: false }).formatToParts(now);
+      const hour = Number(parts.find(part => part.type === 'hour').value);
+      const online = hour >= 8 && hour < 23;
+      document.getElementById('localTime').textContent = `Addis Ababa · ${timeFormatter.format(now)}`;
+      document.getElementById('availabilityText').textContent = online ? 'Available now' : 'Offline, back at 8:00 AM';
+      availability.classList.toggle('online', online);
+    }
+    updateLocalTime(); setInterval(updateLocalTime, 1000);
+
+    // Compact QR generator: byte mode, QR version 2-L, fixed mask 0.
+    function drawQR(text) {
+      const size = 25, matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const set = (x, y, value) => { if (x >= 0 && y >= 0 && x < size && y < size) matrix[y][x] = value; };
+      function finder(left, top) {
+        for (let y = -1; y <= 7; y++) for (let x = -1; x <= 7; x++) {
+          const inside = x >= 0 && x <= 6 && y >= 0 && y <= 6;
+          const dark = inside && (x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4));
+          set(left + x, top + y, dark);
+        }
+      }
+      finder(0, 0); finder(size - 7, 0); finder(0, size - 7);
+      for (let i = 8; i < size - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+      for (let y = 16; y <= 20; y++) for (let x = 16; x <= 20; x++) set(x, y, x === 16 || x === 20 || y === 16 || y === 20 || (x === 18 && y === 18));
+      const reserveFormat = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      reserveFormat.forEach(([x,y]) => set(x,y,false));
+      for (let i = 0; i < 8; i++) { set(size - 1 - i, 8, false); set(8, size - 1 - i, false); }
+      set(8, size - 8, true);
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const bits = [];
+      const append = (value, count) => { for (let i = count - 1; i >= 0; i--) bits.push((value >>> i) & 1); };
+      append(4, 4); append(bytes.length, 8); bytes.forEach(byte => append(byte, 8));
+      for (let i = 0; i < Math.min(4, 272 - bits.length); i++) bits.push(0);
+      while (bits.length % 8) bits.push(0);
+      const data = []; for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((v,b) => (v << 1) | b, 0));
+      for (let pad = 0; data.length < 34; pad++) data.push(pad % 2 ? 0x11 : 0xec);
+      const exp = Array(512), log = Array(256); let value = 1;
+      for (let i = 0; i < 255; i++) { exp[i] = value; log[value] = i; value <<= 1; if (value & 256) value ^= 0x11d; }
+      for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+      const multiply = (a,b) => a && b ? exp[log[a] + log[b]] : 0;
+      let generator = [1];
+      for (let i = 0; i < 10; i++) { const next = Array(generator.length + 1).fill(0); generator.forEach((coefficient,j) => { next[j] ^= coefficient; next[j+1] ^= multiply(coefficient, exp[i]); }); generator = next; }
+      const work = data.concat(Array(10).fill(0));
+      for (let i = 0; i < 34; i++) { const factor = work[i]; if (factor) generator.forEach((coefficient,j) => { work[i+j] ^= multiply(coefficient, factor); }); }
+      const stream = data.concat(work.slice(34)).flatMap(byte => Array.from({length:8},(_,i)=>(byte >>> (7-i))&1));
+      let bit = 0, upward = true;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right--;
+        for (let step = 0; step < size; step++) {
+          const y = upward ? size - 1 - step : step;
+          for (let offset = 0; offset < 2; offset++) {
+            const x = right - offset;
+            if (matrix[y][x] === null) { const raw = stream[bit++] || 0; set(x, y, (raw ^ (((x + y) % 2) === 0 ? 1 : 0)) === 1); }
+          }
+        }
+        upward = !upward;
+      }
+      const formatData = 0b01000, formatPoly = 0x537; let remainder = formatData << 10;
+      for (let i = 14; i >= 10; i--) if ((remainder >>> i) & 1) remainder ^= formatPoly << (i - 10);
+      const format = ((formatData << 10) | remainder) ^ 0x5412;
+      const coordsA = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const coordsB = Array.from({length:8},(_,i)=>[size-1-i,8]).concat(Array.from({length:7},(_,i)=>[8,size-7+i]));
+      [...coordsA, ...coordsB].forEach(([x,y],i)=>set(x,y,((format >>> i)&1)===1));
+      const canvas = document.getElementById('qrCanvas'), ctx = canvas.getContext('2d'), scale = canvas.width / (size + 4);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.fillStyle = '#102a43';
+      matrix.forEach((row,y)=>row.forEach((dark,x)=>{ if(dark) ctx.fillRect(Math.round((x+2)*scale),Math.round((y+2)*scale),Math.ceil(scale),Math.ceil(scale)); }));
+    }
+    drawQR('https://sentack.dev');
+    const qrToggle = document.getElementById('qrToggle'), qrPanel = document.getElementById('qrPanel');
+    qrToggle.addEventListener('click', () => { const open = !qrPanel.classList.contains('open'); qrPanel.classList.toggle('open', open); qrToggle.textContent = open ? 'Hide QR' : 'Show QR'; qrToggle.setAttribute('aria-expanded', String(open)); });
+  </script>
+</body>
+</html>
